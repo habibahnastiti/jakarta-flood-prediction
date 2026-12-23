@@ -1,0 +1,33 @@
+# Next-Day Flood Prediction in Jakarta From Satellite Rainfall
+
+Task: predict whether DKI Jakarta floods on day d+1 from IMERG rainfall of the previous seven days.
+
+## Team
+- Mirza Azfar Faiz (5003241102)
+- Nur Habibah Putri Nastiti (5003241158)
+Department of Statistics, Institut Teknologi Sepuluh Nopember
+
+## Setup
+Python 3.13. A GPU is recommended (we used an NVIDIA Tesla T4 on Google Colab).
+
+    pip install -r requirements.txt
+
+## Reproduce (run from the repository root)
+
+    # Tables IV and V (and random-split results)
+    python src/train_flood.py --data data --out results
+    # Final Run sensitivity
+    python src/train_flood.py --data data --out results_final --rain imerg_final_wib_daily.npz --splits temporal
+    # Table VI
+    python src/protocol_reeval.py --data data --out results_protocol
+    # Figures 1-4
+    python src/make_figures.py
+
+Table VII is taken from results/test_flood_days_detected.csv, the saved probabilities in results/runs and the rainfall data.
+
+## Data sources
+- Rainfall: NASA GPM IMERG V07 Early and Final Run, https://gpm.nasa.gov/data/imerg
+- Flood records: BNPB DIBI, https://dibi.bnpb.go.id/ (accessed 21 December 2026)
+- Catchment weights: OpenStreetMap (https://www.openstreetmap.org) and HydroBASINS (https://www.hydrosheds.org)
+
+The licence in LICENSE covers the code only. The data keep the terms of their providers.

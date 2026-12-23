@@ -1,0 +1,19 @@
+{
+  "rain_file": "imerg_final_wib_daily.npz",
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "sklearn": "1.6.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "config": {
+    "max_epochs": 200,
+    "patience": 20,
+    "trees": 500,
+    "bootstrap_reps": 10000,
+    "seeds": 5,
+    "quick": false
+  }
+}

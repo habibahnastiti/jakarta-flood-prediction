@@ -1,0 +1,44 @@
+{
+ "A_strict": [
+  "temporal",
+  "train",
+  true,
+  "csi",
+  false
+ ],
+ "B_random": [
+  "random",
+  "train",
+  true,
+  "csi",
+  false
+ ],
+ "C_scale_all": [
+  "random",
+  "all",
+  true,
+  "csi",
+  false
+ ],
+ "D_no_weights": [
+  "random",
+  "all",
+  false,
+  "0.5",
+  false
+ ],
+ "E_same_day": [
+  "random",
+  "all",
+  false,
+  "0.5",
+  true
+ ],
+ "F_strict_same_day": [
+  "temporal",
+  "train",
+  true,
+  "csi",
+  true
+ ]
+}

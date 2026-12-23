@@ -1,0 +1,6 @@
+# Python 3.13.18 (Google Colab)
+torch==2.14.1
+scikit-learn==1.6.1
+numpy==2.4.6
+pandas==2.2.3
+matplotlib
