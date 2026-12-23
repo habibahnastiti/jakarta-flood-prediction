@@ -4,7 +4,7 @@ Task: predict whether DKI Jakarta floods on day d+1 from IMERG rainfall of the p
 
 ## Team
 - Mirza Azfar Faiz (5003241102)
-- Nur Habibah Putri Nastiti (5003241158)  
+- Nur Habibah Putri Nastiti (5003241158)
 Department of Statistics, Institut Teknologi Sepuluh Nopember
 
 ## Setup
