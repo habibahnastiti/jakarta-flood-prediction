@@ -30,4 +30,4 @@ Table VII is taken from results/test_flood_days_detected.csv, the saved probabil
 - Flood records: BNPB DIBI, https://dibi.bnpb.go.id/ (accessed 21 December 2026)
 - Catchment weights: OpenStreetMap (https://www.openstreetmap.org) and HydroBASINS (https://www.hydrosheds.org)
 
-The licence in LICENSE covers the code only. The data keep the terms of their providers.
+Data files are subject to the terms of their respective providers.
