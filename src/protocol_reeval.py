@@ -1,6 +1,6 @@
 """Re-evaluation of earlier studies' evaluation protocols on our data (secondary analysis).
 
-The models (CNN, LSTM, random forest) and data stay the same; only the protocol changes,
+The models (CNN, LSTM, random forest, logistic regression) and data stay the same; only the protocol changes,
 one choice at a time, cumulatively:
   A  strict       ours: temporal split (test 2021-2025), scaling fitted on training data,
                   class weighting, threshold maximising CSI on validation
@@ -22,6 +22,7 @@ import pandas as pd
 import torch
 import torch.nn as nn
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 
 import train_flood as tf
@@ -34,7 +35,7 @@ PROTOCOLS = {  # split, scaling fitted on, class weighting, threshold rule, same
     "E_same_day":       ("random",   "all",   False, "0.5", True),
     "F_strict_same_day": ("temporal", "train", True,  "csi", True),
 }
-MODELS = ["cnn", "lstm", "rf"]
+MODELS = ["cnn", "lstm", "rf", "logreg"]
 
 
 def windows(folder, D, rain_file):
@@ -88,8 +89,13 @@ def run(proto, name, D, W, seed, dev, trees):
     fit_idx = tr if scale_on == "train" else np.arange(len(D["y"]))
     y, X = D["y"], tf.standardise(W[same_day], fit_idx)
     epochs = None
-    if name == "rf":
-        cm = (W[same_day] * (tf.CATCHMENT_W / tf.CATCHMENT_W.sum())).sum((2, 3))
+    cm = (W[same_day] * (tf.CATCHMENT_W / tf.CATCHMENT_W.sum())).sum((2, 3))   # (N, 7) catchment means
+    if name == "logreg":   # as in the main study: 7 catchment-mean lags + seasonality
+        F = np.concatenate([tf.standardise(cm, fit_idx), D["s"]], 1)
+        F = (F - F[fit_idx].mean(0)) / F[fit_idx].std(0)
+        m = LogisticRegression(class_weight="balanced" if weighted else None, max_iter=5000)
+        p = m.fit(F[tr], y[tr]).predict_proba(F)[:, 1]
+    elif name == "rf":
         F = np.concatenate([X.reshape(len(y), -1), tf.standardise(cm, fit_idx)], 1)
         m = RandomForestClassifier(n_estimators=trees, min_samples_leaf=5, max_features="sqrt",
                                    class_weight="balanced_subsample" if weighted else None,
