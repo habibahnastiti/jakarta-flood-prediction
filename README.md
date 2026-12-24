@@ -20,6 +20,8 @@ Python 3.13. A GPU is recommended (we used an NVIDIA Tesla T4 on Google Colab).
     python src/train_flood.py --data data --out results_final --rain imerg_final_wib_daily.npz --splits temporal
     # Table VI
     python src/protocol_reeval.py --data data --out results_protocol
+    # Section IV-D (Early vs Final on the same days) and IV-E (rain diagnostics)
+    python src/secondary_analyses.py
     # Figures 1-4
     python src/make_figures.py
 
