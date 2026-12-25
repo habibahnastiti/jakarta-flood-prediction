@@ -54,7 +54,7 @@ cd jakarta-flood-prediction
 pip install -r requirements.txt
 ```
 
-Python 3.13. A GPU is recommended. We used an NVIDIA Tesla T4 on Google Colab; total training time was about **⟨add⟩**.
+Python 3.13. A GPU is recommended. We used an NVIDIA Tesla T4 on Google Colab; total training time was about **5-10 minutes**.
 
 ## Data
 
